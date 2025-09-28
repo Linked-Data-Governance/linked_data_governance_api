@@ -1,0 +1,28 @@
+# version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: linked_data_governance_db
+    restart: always
+    ports:
+      - "27017:27017"
+    env_file:
+      - db.env
+    volumes:
+      - mongo_data:/data/db
+
+  # mongo-express:
+  #   image: mongo-express
+  #   container_name: mongo_express
+  #   restart: always
+  #   ports:
+  #     - "8081:8081"
+  #   env_file:
+  #     - mongo_express.env
+  #   depends_on:
+  #     - mongodb
+
+volumes:
+  mongo_data:
+    driver: local

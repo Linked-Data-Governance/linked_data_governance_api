@@ -1,0 +1,5 @@
+pymongo
+pylindas
+fastapi[standard]
+parsimonious
+pyvis
